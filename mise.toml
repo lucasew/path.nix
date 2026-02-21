@@ -1,0 +1,11 @@
+[tools]
+node = "24.13.1"
+trunk = "1.3.4"
+
+[tasks]
+lint = "trunk check"
+fmt = "trunk fmt"
+test = "nix-build default.nix"
+codegen = "echo 'No codegen needed'"
+install = "mise install"
+ci = { depends = ["lint", "test"] }
